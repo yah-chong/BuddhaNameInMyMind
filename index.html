@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="38首定時功課念佛機">
+  <title>38首定時功課念佛機</title>
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Serif TC 與 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F0E4',      /* 宣紙米白 */
+            paperDark: '#EAE0CE',  /* 淺宣紙色 */
+            sandalwood: '#4A2C1D', /* 深檀木色 */
+            sandalwoodLight: '#6B422E',
+            gold: '#C89B3C',       /* 琥珀金 */
+            goldLight: '#E8C574',
+            vermilion: '#9E3A2B',  /* 硃砂紅 */
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 隱藏捲軸但保持可滾動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 蓮花呼吸與旋轉動畫 */
+    @keyframes lotusBreath {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .lotus-active {
+      animation: lotusBreath 3.5s ease-in-out infinite;
+    }
+    .ring-spin {
+      animation: slowSpin 32s linear infinite;
+    }
+    /* 拍點波紋動畫 */
+    @keyframes beatPulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.8; }
+    }
+    .beat-flash {
+      animation: beatPulse 0.3s ease-out;
+    }
+    /* 避免手機雙擊縮放與點擊灰底 */
+    button, a, input, select {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    /* 自訂滑桿樣式 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #DFD2BA;
+      height: 8px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #4A2C1D;
+      border: 3px solid #E8C574;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-paper text-sandalwood font-sans antialiased selection:bg-goldLight/40 min-h-screen flex flex-col">
+
+  <!-- 頂部固定標題列 -->
+  <header class="sticky top-0 z-30 bg-sandalwood text-paper shadow-md px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center space-x-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-full bg-gold/20 border border-gold flex items-center justify-center shrink-0 overflow-hidden">
+        <img src="logo.png" alt="念佛機 Logo" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+        <!-- 簡易蓮花 SVG 圖示（備援） -->
+        <svg class="hidden w-6 h-6 text-goldLight" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C9.5 6 7 9 7 12.5C7 15.5 9.2 18 12 18C14.8 18 17 15.5 17 12.5C17 9 14.5 6 12 2ZM12 16C10.3 16 9 14.4 9 12.5C9 10.6 10.4 8.5 12 6.2C13.6 8.5 15 10.6 15 12.5C15 14.4 13.7 16 12 16Z"/>
+          <path d="M4.5 11.5C3.5 14.5 5 17.5 8 18.5C9 18.8 10 18.9 11 18.8C9 17.4 7.5 15.1 7.2 12.5C6.2 12 5.2 11.7 4.5 11.5ZM19.5 11.5C18.8 11.7 17.8 12 16.8 12.5C16.5 15.1 15 17.4 13 18.8C14 18.9 15 18.8 16 18.5C19 17.5 20.5 14.5 19.5 11.5Z"/>
+          <path d="M6 20H18V21.5H6V20Z"/>
+        </svg>
+      </div>
+      <div class="truncate">
+        <h1 class="font-serif text-lg font-bold tracking-wider text-goldLight leading-tight truncate">38首定時功課念佛機</h1>
+        <p id="headerStatus" class="text-xs text-paper/80 truncate">南無阿彌陀佛 · 隨喜功德</p>
+      </div>
+    </div>
+    <!-- 倒數計時狀態徽章 -->
+    <button onclick="switchTab('schedule')" id="timerBadge" class="hidden shrink-0 whitespace-nowrap bg-vermilion text-paper text-xs font-bold px-3 py-1.5 rounded-full border border-goldLight/60 shadow-sm">
+      00:00
+    </button>
+  </header>
+
+  <!-- 輕量提示訊息 Toast（取代 alert） -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-sandalwood text-goldLight border border-gold px-5 py-2.5 rounded-full shadow-xl text-sm font-medium whitespace-nowrap transition-opacity duration-300">
+    訊息提示
+  </div>
+
+  <!-- 主要內容區（保留底部導覽空間） -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 pb-28">
+
+    <!-- ==================== 分頁 1：播放器 ==================== -->
+    <section id="tab-player" class="space-y-4">
+      <!-- 主播放卡片 -->
+      <div class="bg-white/75 backdrop-blur-sm border-2 border-gold/40 rounded-3xl p-5 shadow-md text-center relative overflow-hidden">
+        <!-- 當前分類與來源標籤 -->
+        <div class="flex items-center justify-between text-xs font-medium mb-3">
+          <span id="currentCategoryBadge" class="bg-paperDark text-sandalwood px-3 py-1 rounded-full whitespace-nowrap">經咒</span>
+          <span id="audioSourceBadge" class="bg-gold/20 text-sandalwood px-3 py-1 rounded-full whitespace-nowrap">內建木魚/地鐘</span>
+        </div>
+
+        <!-- 蓮花動畫與拍點視覺區 -->
+        <div class="relative w-44 h-44 mx-auto my-3 flex items-center justify-center">
+          <!-- 外圈光環 -->
+          <div id="lotusRing" class="absolute inset-0 rounded-full border-2 border-dashed border-gold/60"></div>
+          <div id="beatHalo" class="absolute inset-3 rounded-full bg-gold/15 transition-transform duration-150"></div>
+          <!-- 中央蓮花按鈕（點擊可手動記一次） -->
+          <button onclick="manualChantClick()" aria-label="敲一下記一次" class="relative z-10 w-32 h-32 rounded-full bg-gradient-to-b from-sandalwood to-[#331C11] border-4 border-gold shadow-lg flex flex-col items-center justify-center active:scale-95 transition-transform">
+            <svg id="lotusIcon" class="w-16 h-16 text-goldLight" viewBox="0 0 64 64" fill="currentColor">
+              <path d="M32 6C26 16 20 24 20 34C20 42 25.5 48 32 48C38.5 48 44 42 44 34C44 24 38 16 32 6ZM32 42C28 42 25 38.2 25 33.8C25 29.2 28.2 23.8 32 17.5C35.8 23.8 39 29.2 39 33.8C39 38.2 36 42 32 42Z"/>
+              <path d="M12 31C9 39 13 47 21 50C24 51 26.5 51 29 50.5C24 47 20 41 19 34C16.5 32.5 14 31.6 12 31ZM52 31C50 31.6 47.5 32.5 45 34C44 41 40 47 35 50.5C37.5 51 40 51 43 50C51 47 55 39 52 31Z"/>
+              <path d="M16 53H48V57H16V53Z"/>
+            </svg>
+            <span id="beatText" class="text-[11px] text-goldLight/90 font-medium mt-0.5 tracking-widest">點擊記數</span>
+          </button>
+        </div>
+
+        <!-- 當前曲目編號與名稱 -->
+        <div class="mt-2">
+          <div id="currentTrackNum" class="text-sm font-bold text-gold tracking-widest">第 05 首</div>
+          <h2 id="currentTrackTitle" class="font-serif text-2xl sm:text-3xl font-bold text-sandalwood mt-1 leading-snug">阿彌陀佛聖號</h2>
+          <p id="currentTrackDesc" class="text-xs text-sandalwoodLight mt-1.5">中速木魚引磬 · 每分鐘 60 拍</p>
+        </div>
+
+        <!-- 播放進度（僅限匯入 MP3 時顯示） -->
+        <div id="mp3ProgressContainer" class="hidden mt-4 px-1">
+          <input type="range" id="mp3Progress" value="0" min="0" max="100" class="w-full">
+          <div class="flex justify-between text-xs text-sandalwoodLight mt-1">
+            <span id="mp3CurrentTime">00:00</span>
+            <span id="mp3Duration">00:00</span>
+          </div>
+        </div>
+
+        <!-- 念佛計數器 -->
+        <div class="mt-5 bg-paper rounded-2xl p-3.5 border border-gold/30 flex items-center justify-between gap-2">
+          <div class="text-left">
+            <div class="text-xs text-sandalwoodLight font-medium">本次念佛次數</div>
+            <div id="chantCount" class="font-serif text-3xl font-bold text-sandalwood leading-none mt-1">0</div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button onclick="manualChantClick()" class="whitespace-nowrap bg-sandalwood text-goldLight text-sm font-bold px-4 py-2.5 rounded-xl shadow active:scale-95 transition-transform">
+              敲一下 +1
+            </button>
+            <button onclick="resetChantCount()" class="whitespace-nowrap bg-paperDark text-sandalwood text-sm font-medium px-3 py-2.5 rounded-xl active:scale-95 transition-transform">
+              歸零
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 大按鈕控制列 -->
+      <div class="bg-white/75 border border-gold/40 rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center justify-between px-2">
+          <!-- 循環模式 -->
+          <button onclick="toggleLoopMode()" id="loopBtn" class="flex flex-col items-center justify-center w-14 h-14 rounded-2xl bg-paperDark/80 text-sandalwood active:scale-95 transition-transform" title="切換循環模式">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span id="loopLabel" class="text-[11px] font-bold mt-0.5 whitespace-nowrap">單曲循環</span>
+          </button>
+
+          <!-- 上一首 -->
+          <button onclick="prevTrack()" class="w-14 h-14 rounded-full bg-paperDark text-sandalwood flex items-center justify-center shadow-sm active:scale-95 transition-transform" aria-label="上一首">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+
+          <!-- 播放/暫停（特大圓形按鈕） -->
+          <button onclick="togglePlay()" id="playBtn" class="w-20 h-20 rounded-full bg-gradient-to-b from-gold to-[#A87D28] text-white border-4 border-sandalwood shadow-xl flex items-center justify-center active:scale-95 transition-transform" aria-label="播放或暫停">
+            <svg id="playIcon" class="w-10 h-10 ml-1" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pauseIcon" class="w-10 h-10 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+
+          <!-- 下一首 -->
+          <button onclick="nextTrack()" class="w-14 h-14 rounded-full bg-paperDark text-sandalwood flex items-center justify-center shadow-sm active:scale-95 transition-transform" aria-label="下一首">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+          </button>
+
+          <!-- 匯入當前曲目 MP3 -->
+          <button onclick="triggerImportCurrentMp3()" class="flex flex-col items-center justify-center w-14 h-14 rounded-2xl bg-paperDark/80 text-sandalwood active:scale-95 transition-transform" title="匯入本機MP3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span class="text-[11px] font-bold mt-0.5 whitespace-nowrap">匯入音檔</span>
+          </button>
+        </div>
+
+        <!-- 音量與音效開關 -->
+        <div class="mt-4 pt-3 border-t border-gold/25 space-y-3">
+          <div class="flex items-center space-x-3">
+            <span class="text-sm font-bold text-sandalwood whitespace-nowrap">音量</span>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8" class="flex-1">
+            <span id="volumeText" class="text-sm font-bold text-sandalwood w-10 text-right">80%</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="toggleSoundType('muyu')" id="btnToggleMuyu" class="flex-1 whitespace-nowrap py-2 px-3 rounded-xl text-sm font-bold border-2 border-sandalwood bg-sandalwood text-goldLight transition-colors">
+              木魚：開
+            </button>
+            <button onclick="toggleSoundType('bell')" id="btnToggleBell" class="flex-1 whitespace-nowrap py-2 px-3 rounded-xl text-sm font-bold border-2 border-sandalwood bg-sandalwood text-goldLight transition-colors">
+              地鐘/引磬：開
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 隱藏的音檔匯入 input 與 audio 元素 -->
+      <input type="file" id="mp3FileInput" accept="audio/*" class="hidden">
+      <audio id="localAudioPlayer" class="hidden"></audio>
+    </section>
+
+    <!-- ==================== 分頁 2：38首曲目 ==================== -->
+    <section id="tab-playlist" class="hidden space-y-3">
+      <!-- 分類篩選列（單行不換行橫向滑動） -->
+      <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterCategory('全部')" data-cat="全部" class="cat-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-sandalwood text-goldLight shadow-sm">全部 (38)</button>
+        <button onclick="filterCategory('經咒')" data-cat="經咒" class="cat-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-paperDark text-sandalwood">經咒</button>
+        <button onclick="filterCategory('佛號')" data-cat="佛號" class="cat-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-paperDark text-sandalwood">佛號</button>
+        <button onclick="filterCategory('心咒')" data-cat="心咒" class="cat-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-paperDark text-sandalwood">心咒</button>
+        <button onclick="filterCategory('節奏念佛')" data-cat="節奏念佛" class="cat-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-paperDark text-sandalwood">節奏念佛</button>
+      </div>
+
+      <!-- 提示說明 -->
+      <div class="text-xs text-sandalwoodLight bg-white/60 rounded-xl px-3.5 py-2 border border-gold/25">
+        點選曲目即可立即播放；點選右側「匯入」可指定您手機裡的 MP3 音檔。
+      </div>
+
+      <!-- 曲目清單容器 -->
+      <div id="playlistContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 分頁 3：定時功課 ==================== -->
+    <section id="tab-schedule" class="hidden space-y-4">
+      <!-- 今日功課紀錄 -->
+      <div class="bg-gradient-to-br from-sandalwood to-[#3A2014] text-paper rounded-3xl p-5 shadow-md border border-gold/50">
+        <h2 class="font-serif text-lg font-bold text-goldLight mb-3">今日功課紀錄</h2>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="bg-white/10 rounded-2xl p-3 border border-gold/25">
+            <div class="text-xs text-paper/80">已完成時間</div>
+            <div class="mt-1"><span id="statMinutes" class="font-serif text-3xl font-bold text-goldLight">0</span> <span class="text-xs">分鐘</span></div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3 border border-gold/25">
+            <div class="text-xs text-paper/80">累計念佛次數</div>
+            <div class="mt-1"><span id="statCounts" class="font-serif text-3xl font-bold text-goldLight">0</span> <span class="text-xs">次</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 倒數定時關閉 -->
+      <div class="bg-white/80 border border-gold/40 rounded-3xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-lg font-bold text-sandalwood">倒數定時關閉</h3>
+          <span id="countdownStatusText" class="text-sm font-bold text-vermilion">未設定</span>
+        </div>
+        <p class="text-xs text-sandalwoodLight">時間到將自動敲響三聲引磬，並柔和停止播放。</p>
+
+        <div class="grid grid-cols-4 gap-2 pt-1">
+          <button onclick="setSleepTimer(15)" class="whitespace-nowrap py-2.5 rounded-xl bg-paperDark text-sandalwood text-sm font-bold active:scale-95 transition-transform">15分</button>
+          <button onclick="setSleepTimer(30)" class="whitespace-nowrap py-2.5 rounded-xl bg-paperDark text-sandalwood text-sm font-bold active:scale-95 transition-transform">30分</button>
+          <button onclick="setSleepTimer(45)" class="whitespace-nowrap py-2.5 rounded-xl bg-paperDark text-sandalwood text-sm font-bold active:scale-95 transition-transform">45分</button>
+          <button onclick="setSleepTimer(60)" class="whitespace-nowrap py-2.5 rounded-xl bg-paperDark text-sandalwood text-sm font-bold active:scale-95 transition-transform">60分</button>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <input type="number" id="customTimerInput" min="1" max="360" placeholder="自訂分鐘數" class="flex-1 bg-paper border border-gold/40 rounded-xl px-3.5 py-2.5 text-sm font-medium text-sandalwood focus:outline-none focus:border-sandalwood">
+          <button onclick="setCustomSleepTimer()" class="whitespace-nowrap bg-sandalwood text-goldLight px-4 py-2.5 rounded-xl text-sm font-bold">設定</button>
+          <button onclick="cancelSleepTimer()" class="whitespace-nowrap bg-vermilion/15 text-vermilion px-3 py-2.5 rounded-xl text-sm font-bold">取消</button>
+        </div>
+      </div>
+
+      <!-- 每日早晚課鬧鐘提醒 -->
+      <div class="bg-white/80 border border-gold/40 rounded-3xl p-5 shadow-sm space-y-4">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-sandalwood">每日早晚課定時提醒</h3>
+          <p class="text-xs text-sandalwoodLight mt-0.5">保持本網頁開啟時，到點會敲響引磬並自動播放指定曲目。</p>
+        </div>
+
+        <!-- 早課設定 -->
+        <div class="bg-paper rounded-2xl p-3.5 border border-gold/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-base text-sandalwood">早課鬧鐘</span>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="morningEnabled" onchange="saveAlarms()" class="sr-only peer">
+              <div class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:bg-sandalwood after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:after:translate-x-6"></div>
+            </label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="time" id="morningTime" value="06:00" onchange="saveAlarms()" class="bg-white border border-gold/40 rounded-xl px-3 py-2 text-base font-bold text-sandalwood">
+            <select id="morningTrack" onchange="saveAlarms()" class="flex-1 bg-white border border-gold/40 rounded-xl px-2.5 py-2 text-sm text-sandalwood truncate"></select>
+          </div>
+        </div>
+
+        <!-- 晚課設定 -->
+        <div class="bg-paper rounded-2xl p-3.5 border border-gold/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-base text-sandalwood">晚課鬧鐘</span>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="eveningEnabled" onchange="saveAlarms()" class="sr-only peer">
+              <div class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:bg-sandalwood after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:after:translate-x-6"></div>
+            </label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="time" id="eveningTime" value="20:00" onchange="saveAlarms()" class="bg-white border border-gold/40 rounded-xl px-3 py-2 text-base font-bold text-sandalwood">
+            <select id="eveningTrack" onchange="saveAlarms()" class="flex-1 bg-white border border-gold/40 rounded-xl px-2.5 py-2 text-sm text-sandalwood truncate"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測試引磬按鈕 -->
+      <button onclick="playThreeBells()" class="w-full py-3 rounded-2xl bg-paperDark border border-gold/40 text-sandalwood font-bold text-sm active:scale-95 transition-transform">
+        試聽：三聲引磬（功課圓滿音）
+      </button>
+    </section>
+
+  </main>
+
+  <!-- 底部固定導覽列（大圖示、大字體、單行不換行） -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-sandalwood text-paper border-t-2 border-gold/50 shadow-[0_-4px_20px_rgba(0,0,0,0.15)]">
+    <div class="max-w-lg mx-auto grid grid-cols-3">
+      <button onclick="switchTab('player')" id="nav-player" class="nav-btn py-2.5 flex flex-col items-center justify-center text-goldLight">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+        </svg>
+        <span class="text-xs font-bold mt-0.5 whitespace-nowrap">播放器</span>
+      </button>
+      <button onclick="switchTab('playlist')" id="nav-playlist" class="nav-btn py-2.5 flex flex-col items-center justify-center text-paper/65">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z"/>
+        </svg>
+        <span class="text-xs font-bold mt-0.5 whitespace-nowrap">38首曲目</span>
+      </button>
+      <button onclick="switchTab('schedule')" id="nav-schedule" class="nav-btn py-2.5 flex flex-col items-center justify-center text-paper/65">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+        </svg>
+        <span class="text-xs font-bold mt-0.5 whitespace-nowrap">定時功課</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // ==================== 完整 38 首曲目資料 ====================
+    const tracks = [
+      { id: 1, num: "01", title: "大悲咒", cat: "經咒", bpm: 64, style: "muyu-bell", desc: "莊嚴持誦 · 每分鐘 64 拍" },
+      { id: 2, num: "02", title: "心經", cat: "經咒", bpm: 58, style: "muyu-bell", desc: "沉穩木魚 · 每分鐘 58 拍" },
+      { id: 3, num: "03", title: "楞嚴咒 (標準快誦版6分鐘)", cat: "經咒", bpm: 96, style: "muyu", desc: "標準快誦節奏 · 每分鐘 96 拍" },
+      { id: 4, num: "04", title: "六字大明咒", cat: "心咒", bpm: 56, style: "bowl", desc: "柔和缽音共鳴 · 每分鐘 56 拍" },
+      { id: 5, num: "05", title: "阿彌陀佛聖號", cat: "佛號", bpm: 60, style: "muyu-bell", desc: "中速木魚引磬 · 每分鐘 60 拍" },
+      { id: 6, num: "06", title: "南無阿彌陀佛 (印光大師版)", cat: "佛號", bpm: 54, style: "muyu-bell", desc: "印祖十念法慢板 · 每分鐘 54 拍" },
+      { id: 7, num: "07", title: "思鄉佛號", cat: "佛號", bpm: 50, style: "bowl", desc: "悠遠缽音 · 每分鐘 50 拍" },
+      { id: 8, num: "08", title: "南無阿彌陀佛輕快版 (無煩惱)", cat: "佛號", bpm: 78, style: "muyu", desc: "輕快明朗 · 每分鐘 78 拍" },
+      { id: 9, num: "09", title: "南無阿彌陀佛 李娜", cat: "佛號", bpm: 62, style: "bowl", desc: "清亮舒緩 · 每分鐘 62 拍" },
+      { id: 10, num: "10", title: "四字五音", cat: "節奏念佛", bpm: 60, style: "muyu-bell", desc: "淨宗四字五音 · 每分鐘 60 拍" },
+      { id: 11, num: "11", title: "西方之路佛號", cat: "佛號", bpm: 56, style: "bowl", desc: "祥和引導 · 每分鐘 56 拍" },
+      { id: 12, num: "12", title: "助念佛號", cat: "佛號", bpm: 60, style: "muyu-bell", desc: "平和穩定 · 每分鐘 60 拍" },
+      { id: 13, num: "13", title: "南無觀世音菩薩", cat: "佛號", bpm: 58, style: "muyu-bell", desc: "慈悲聖號 · 每分鐘 58 拍" },
+      { id: 14, num: "14", title: "南無藥師琉璃光如來聖號", cat: "佛號", bpm: 56, style: "bowl", desc: "清淨琉璃 · 每分鐘 56 拍" },
+      { id: 15, num: "15", title: "南無地藏王菩薩", cat: "佛號", bpm: 54, style: "muyu-bell", desc: "大願沉穩 · 每分鐘 54 拍" },
+      { id: 16, num: "16", title: "地藏菩薩心咒", cat: "心咒", bpm: 62, style: "muyu", desc: "木魚攝心 · 每分鐘 62 拍" },
+      { id: 17, num: "17", title: "往生咒", cat: "經咒", bpm: 72, style: "muyu-bell", desc: "拔一切業障 · 每分鐘 72 拍" },
+      { id: 18, num: "18", title: "金剛薩埵心咒", cat: "心咒", bpm: 66, style: "bowl", desc: "清淨懺悔 · 每分鐘 66 拍" },
+      { id: 19, num: "19", title: "准提心咒", cat: "心咒", bpm: 76, style: "muyu", desc: "流暢持咒 · 每分鐘 76 拍" },
+      { id: 20, num: "20", title: "綠度母心咒", cat: "心咒", bpm: 68, style: "bowl", desc: "柔和共振 · 每分鐘 68 拍" },
+      { id: 21, num: "21", title: "黃財神心咒", cat: "心咒", bpm: 64, style: "bowl", desc: "豐足莊嚴 · 每分鐘 64 拍" },
+      { id: 22, num: "22", title: "文殊菩薩心咒", cat: "心咒", bpm: 70, style: "muyu-bell", desc: "智慧清朗 · 每分鐘 70 拍" },
+      { id: 23, num: "23", title: "阿彌陀佛心咒", cat: "心咒", bpm: 62, style: "bowl", desc: "無量光壽 · 每分鐘 62 拍" },
+      { id: 24, num: "24", title: "蓮師心咒", cat: "心咒", bpm: 64, style: "bowl", desc: "金剛七句韻 · 每分鐘 64 拍" },
+      { id: 25, num: "25", title: "消災吉祥神咒", cat: "經咒", bpm: 74, style: "muyu-bell", desc: "安穩持誦 · 每分鐘 74 拍" },
+      { id: 26, num: "26", title: "藥師心咒", cat: "心咒", bpm: 64, style: "bowl", desc: "療癒心音 · 每分鐘 64 拍" },
+      { id: 27, num: "27", title: "藥師灌頂真言", cat: "經咒", bpm: 66, style: "muyu-bell", desc: "清淨莊嚴 · 每分鐘 66 拍" },
+      { id: 28, num: "28", title: "南無消災延壽藥師佛", cat: "佛號", bpm: 56, style: "muyu-bell", desc: "延壽平安 · 每分鐘 56 拍" },
+      { id: 29, num: "29", title: "六字洪名", cat: "節奏念佛", bpm: 58, style: "muyu-bell", desc: "淨宗傳統韻 · 每分鐘 58 拍" },
+      { id: 30, num: "30", title: "六字二音", cat: "節奏念佛", bpm: 60, style: "muyu-bell", desc: "二音穩健 · 每分鐘 60 拍" },
+      { id: 31, num: "31", title: "南無阿彌陀佛木魚 慧淨", cat: "節奏念佛", bpm: 66, style: "muyu", desc: "純木魚清敲 · 每分鐘 66 拍" },
+      { id: 32, num: "32", title: "南無阿彌陀佛-淨宗清念", cat: "節奏念佛", bpm: 60, style: "muyu-bell", desc: "清朗攝受 · 每分鐘 60 拍" },
+      { id: 33, num: "33", title: "阿彌陀佛-慢速", cat: "節奏念佛", bpm: 46, style: "muyu-bell", desc: "慢速細念 · 每分鐘 46 拍" },
+      { id: 34, num: "34", title: "阿彌陀佛-中速", cat: "節奏念佛", bpm: 64, style: "muyu-bell", desc: "日常中速 · 每分鐘 64 拍" },
+      { id: 35, num: "35", title: "阿彌陀佛-快速", cat: "節奏念佛", bpm: 88, style: "muyu", desc: "精進快速 · 每分鐘 88 拍" },
+      { id: 36, num: "36", title: "阿彌陀佛-木魚", cat: "節奏念佛", bpm: 68, style: "muyu", desc: "清脆木魚 · 每分鐘 68 拍" },
+      { id: 37, num: "37", title: "阿彌陀佛 (追頂念佛)", cat: "節奏念佛", bpm: 108, style: "muyu", desc: "聲聲相追 · 每分鐘 108 拍" },
+      { id: 38, num: "38", title: "地鐘念佛", cat: "節奏念佛", bpm: 52, style: "bell", desc: "沉穩地鐘泛音 · 每分鐘 52 拍" }
+    ];
+
+    // ==================== 應用程式狀態 ====================
+    let currentIndex = 4; // 預設第 05 首「阿彌陀佛聖號」
+    let isPlaying = false;
+    let loopMode = 'single'; // 'single' | 'list' | 'once'
+    let soundMuyuOn = true;
+    let soundBellOn = true;
+    let volume = 0.8;
+    let chantCount = 0;
+    let beatStep = 0;
+    let beatTimer = null;
+    let currentFilter = '全部';
+    let importTargetId = null;
+
+    // 儲存本機匯入的 MP3 Object URL（以 track id 為鍵）
+    const localMp3Urls = {};
+    const localMp3Names = {};
+
+    // Web Audio API
+    let audioCtx = null;
+
+    // 定時關閉與功課統計
+    let sleepTimerId = null;
+    let sleepEndTime = null;
+    let sleepDisplayInterval = null;
+    let playMinutesInterval = null;
+    let lastAlarmKey = '';
+
+    // DOM 元素快取
+    const localAudio = document.getElementById('localAudioPlayer');
+    const mp3FileInput = document.getElementById('mp3FileInput');
+
+    // ==================== 初始化 ====================
+    window.addEventListener('load', () => {
+      loadStatsAndAlarms();
+      populateAlarmTrackSelects();
+      renderPlaylist();
+      loadTrack(currentIndex, false);
+      startAlarmClockChecker();
+    });
+
+    // 確保 AudioContext 在使用者互動後啟動
+    function initAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // ==================== Web Audio 佛教音效合成 ====================
+    // 1. 木魚敲擊聲
+    function playMuyu() {
+      if (!soundMuyuOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.08);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(480, now);
+      filter.Q.setValueAtTime(3.5, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(volume * 0.9, now + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    // 2. 地鐘 / 引磬泛音
+    function playBell(isHigh = false) {
+      if (!soundBellOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const baseFreq = isHigh ? 1046.5 : 440; // 引磬較清脆，地鐘較沉穩
+      const partials = isHigh ? [1, 2.756, 5.404] : [1, 2.0, 3.01];
+      const decay = isHigh ? 2.6 : 3.2;
+
+      partials.forEach((ratio, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq * ratio, now);
+
+        const amp = (volume * 0.35) / (idx + 1);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(amp, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + decay / (idx * 0.6 + 1));
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + decay + 0.1);
+      });
+    }
+
+    // 3. 柔和缽音
+    function playBowl() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(216, now);
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(218, now); // 微小拍頻產生暖音
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(volume * 0.25, now + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 3.5);
+
+      osc.connect(gain);
+      osc2.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 3.6);
+      osc2.stop(now + 3.6);
+    }
+
+    // 三聲引磬（定時圓滿提示）
+    function playThreeBells() {
+      initAudioCtx();
+      const oldBellState = soundBellOn;
+      soundBellOn = true;
+      playBell(true);
+      setTimeout(() => playBell(true), 1200);
+      setTimeout(() => {
+        playBell(true);
+        soundBellOn = oldBellState;
+      }, 2400);
+      showToast('功課圓滿 · 叩響三聲引磬');
+    }
+
+    // ==================== 播放與控制邏輯 ====================
+    function loadTrack(index, autoPlay = true) {
+      if (index < 0) index = tracks.length - 1;
+      if (index >= tracks.length) index = 0;
+      currentIndex = index;
+      const t = tracks[currentIndex];
+
+      document.getElementById('currentTrackNum').textContent = `第 ${t.num} 首`;
+      document.getElementById('currentTrackTitle').textContent = t.title;
+      document.getElementById('currentTrackDesc').textContent = t.desc;
+      document.getElementById('currentCategoryBadge').textContent = t.cat;
+      document.getElementById('headerStatus').textContent = `${t.num} ${t.title}`;
+
+      const hasMp3 = Boolean(localMp3Urls[t.id]);
+      const sourceBadge = document.getElementById('audioSourceBadge');
+      const progressBox = document.getElementById('mp3ProgressContainer');
+
+      if (hasMp3) {
+        sourceBadge.textContent = `已匯入 MP3`;
+        sourceBadge.className = 'bg-sandalwood text-goldLight px-3 py-1 rounded-full whitespace-nowrap';
+        progressBox.classList.remove('hidden');
+        localAudio.src = localMp3Urls[t.id];
+        localAudio.volume = volume;
+      } else {
+        sourceBadge.textContent = '內建木魚/地鐘';
+        sourceBadge.className = 'bg-gold/20 text-sandalwood px-3 py-1 rounded-full whitespace-nowrap';
+        progressBox.classList.add('hidden');
+        localAudio.pause();
+        localAudio.removeAttribute('src');
+      }
+
+      renderPlaylist();
+
+      if (autoPlay) {
+        startPlayback();
+      } else {
+        stopPlayback();
+      }
+    }
+
+    function togglePlay() {
+      initAudioCtx();
+      if (isPlaying) {
+        stopPlayback();
+      } else {
+        startPlayback();
+      }
+    }
+
+    function startPlayback() {
+      initAudioCtx();
+      isPlaying = true;
+      updatePlayUI(true);
+      const t = tracks[currentIndex];
+
+      if (beatTimer) clearInterval(beatTimer);
+
+      if (localMp3Urls[t.id]) {
+        localAudio.volume = volume;
+        localAudio.play().catch(() => {
+          showToast('無法播放此音檔，請重新匯入');
+        });
+      } else {
+        // 啟動 Web Audio 節奏打拍
+        beatStep = 0;
+        const intervalMs = Math.round(60000 / t.bpm);
+        triggerBeat(t);
+        beatTimer = setInterval(() => triggerBeat(t), intervalMs);
+      }
+
+      // 每 60 秒累計 1 分鐘今日功課時間
+      if (!playMinutesInterval) {
+        playMinutesInterval = setInterval(() => {
+          if (isPlaying) {
+            addTodayStat(1, 0);
+          }
+        }, 60000);
+      }
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      updatePlayUI(false);
+      if (beatTimer) {
+        clearInterval(beatTimer);
+        beatTimer = null;
+      }
+      localAudio.pause();
+    }
+
+    function triggerBeat(track) {
+      // 視覺拍點脈動
+      const halo = document.getElementById('beatHalo');
+      halo.classList.remove('beat-flash');
+      void halo.offsetWidth;
+      halo.classList.add('beat-flash');
+
+      // 依曲風發聲
+      if (track.style === 'muyu') {
+        playMuyu();
+      } else if (track.style === 'bell') {
+        if (beatStep % 2 === 0) playBell(false);
+      } else if (track.style === 'bowl') {
+        if (beatStep % 4 === 0) playBowl();
+        else playMuyu();
+      } else {
+        // muyu-bell：每 4 拍敲一次引磬/地鐘，其餘敲木魚
+        if (beatStep % 4 === 0) {
+          playBell(true);
+        }
+        playMuyu();
+      }
+
+      // 每 4 拍自動記一次念佛
+      beatStep++;
+      if (beatStep % 4 === 0) {
+        incrementChantCount(1);
+      }
+    }
+
+    function updatePlayUI(playing) {
+      document.getElementById('playIcon').classList.toggle('hidden', playing);
+      document.getElementById('pauseIcon').classList.toggle('hidden', !playing);
+      document.getElementById('lotusIcon').classList.toggle('lotus-active', playing);
+      document.getElementById('lotusRing').classList.toggle('ring-spin', playing);
+    }
+
+    function prevTrack() {
+      loadTrack(currentIndex - 1, true);
+    }
+
+    function nextTrack() {
+      loadTrack(currentIndex + 1, true);
+    }
+
+    function toggleLoopMode() {
+      const modes = ['single', 'list', 'once'];
+      const labels = { single: '單曲循環', list: '列表循環', once: '單曲一次' };
+      const idx = modes.indexOf(loopMode);
+      loopMode = modes[(idx + 1) % modes.length];
+      document.getElementById('loopLabel').textContent = labels[loopMode];
+      showToast(`已切換：${labels[loopMode]}`);
+    }
+
+    // 本機 MP3 播放結束處理
+    localAudio.addEventListener('ended', () => {
+      if (loopMode === 'single') {
+        localAudio.currentTime = 0;
+        localAudio.play();
+      } else if (loopMode === 'list') {
+        nextTrack();
+      } else {
+        stopPlayback();
+      }
+    });
+
+    // 更新 MP3 進度條
+    localAudio.addEventListener('timeupdate', () => {
+      if (!localAudio.duration) return;
+      const pct = (localAudio.currentTime / localAudio.duration) * 100;
+      document.getElementById('mp3Progress').value = pct;
+      document.getElementById('mp3CurrentTime').textContent = formatTime(localAudio.currentTime);
+      document.getElementById('mp3Duration').textContent = formatTime(localAudio.duration);
+    });
+
+    document.getElementById('mp3Progress').addEventListener('input', (e) => {
+      if (localAudio.duration) {
+        localAudio.currentTime = (e.target.value / 100) * localAudio.duration;
+      }
+    });
+
+    // ==================== 念佛計數器 ====================
+    function manualChantClick() {
+      initAudioCtx();
+      playMuyu();
+      incrementChantCount(1);
+      const halo = document.getElementById('beatHalo');
+      halo.classList.remove('beat-flash');
+      void halo.offsetWidth;
+      halo.classList.add('beat-flash');
+    }
+
+    function incrementChantCount(n) {
+      chantCount += n;
+      document.getElementById('chantCount').textContent = chantCount;
+      addTodayStat(0, n);
+    }
+
+    function resetChantCount() {
+      chantCount = 0;
+      document.getElementById('chantCount').textContent = '0';
+      showToast('本次計數已歸零');
+    }
+
+    // ==================== 音量與音效開關 ====================
+    document.getElementById('volumeSlider').addEventListener('input', (e) => {
+      volume = parseFloat(e.target.value);
+      document.getElementById('volumeText').textContent = `${Math.round(volume * 100)}%`;
+      localAudio.volume = volume;
+    });
+
+    function toggleSoundType(type) {
+      if (type === 'muyu') {
+        soundMuyuOn = !soundMuyuOn;
+        const btn = document.getElementById('btnToggleMuyu');
+        btn.textContent = `木魚：${soundMuyuOn ? '開' : '關'}`;
+        btn.className = soundMuyuOn
+          ? 'flex-1 whitespace-nowrap py-2 px-3 rounded-xl text-sm font-bold border-2 border-sandalwood bg-sandalwood text-goldLight transition-colors'
+          : 'flex-1 whitespace-nowrap py-2 px-3 rounded-xl text-sm font-bold border-2 border-gold/40 bg-paperDark text-sandalwood transition-colors';
+      } else {
+        soundBellOn = !soundBellOn;
+        const btn = document.getElementById('btnToggleBell');
+        btn.textContent = `地鐘/引磬：${soundBellOn ? '開' : '關'}`;
+        btn.className = soundBellOn
+          ? 'flex-1 whitespace-nowrap py-2 px-3 rounded-xl text-sm font-bold border-2 border-sandalwood bg-sandalwood text-goldLight transition-colors'
+          : 'flex-1 whitespace-nowrap py-2 px-3 rounded-xl text-sm font-bold border-2 border-gold/40 bg-paperDark text-sandalwood transition-colors';
+      }
+    }
+
+    // ==================== 匯入本機 MP3 ====================
+    function triggerImportCurrentMp3() {
+      importTargetId = tracks[currentIndex].id;
+      mp3FileInput.click();
+    }
+
+    function triggerImportForTrack(trackId, event) {
+      event.stopPropagation();
+      importTargetId = trackId;
+      mp3FileInput.click();
+    }
+
+    mp3FileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !importTargetId) return;
+
+      if (localMp3Urls[importTargetId]) {
+        URL.revokeObjectURL(localMp3Urls[importTargetId]);
+      }
+      localMp3Urls[importTargetId] = URL.createObjectURL(file);
+      localMp3Names[importTargetId] = file.name;
+
+      const idx = tracks.findIndex(t => t.id === importTargetId);
+      if (idx !== -1) {
+        showToast(`已匯入：${tracks[idx].title}`);
+        loadTrack(idx, idx === currentIndex && isPlaying);
+      }
+      mp3FileInput.value = '';
+    });
+
+    // ==================== 38首曲目清單與篩選 ====================
+    function filterCategory(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-sandalwood text-goldLight shadow-sm'
+          : 'cat-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-paperDark text-sandalwood';
+      });
+      renderPlaylist();
+    }
+
+    function renderPlaylist() {
+      const container = document.getElementById('playlistContainer');
+      const filtered = currentFilter === '全部' ? tracks : tracks.filter(t => t.cat === currentFilter);
+
+      container.innerHTML = filtered.map(t => {
+        const idx = tracks.findIndex(item => item.id === t.id);
+        const isActive = idx === currentIndex;
+        const hasMp3 = Boolean(localMp3Urls[t.id]);
+
+        return `
+          <div onclick="selectTrackFromList(${idx})" class="flex items-center justify-between gap-2 p-3.5 rounded-2xl border transition-all cursor-pointer active:scale-[0.99] ${isActive ? 'bg-sandalwood text-paper border-gold shadow-md' : 'bg-white/80 text-sandalwood border-gold/30'}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="font-serif font-bold text-base shrink-0 ${isActive ? 'text-goldLight' : 'text-gold'}">${t.num}</span>
+              <div class="min-w-0">
+                <div class="font-bold text-base truncate">${t.title}</div>
+                <div class="text-xs mt-0.5 ${isActive ? 'text-paper/75' : 'text-sandalwoodLight'}">
+                  ${t.cat} · ${hasMp3 ? '已匯入 MP3' : `${t.bpm} BPM`}
+                </div>
+              </div>
+            </div>
+            <button onclick="triggerImportForTrack(${t.id}, event)" class="shrink-0 whitespace-nowrap text-xs font-bold px-3 py-2 rounded-xl border ${isActive ? 'border-goldLight/60 text-goldLight bg-white/10' : 'border-gold/50 text-sandalwood bg-paper'}">
+              ${hasMp3 ? '更換音檔' : '匯入'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectTrackFromList(idx) {
+      loadTrack(idx, true);
+      switchTab('player');
+    }
+
+    // ==================== 倒數定時關閉 ====================
+    function setSleepTimer(minutes) {
+      if (minutes <= 0 || isNaN(minutes)) return;
+      cancelSleepTimer(false);
+      sleepEndTime = Date.now() + minutes * 60 * 1000;
+
+      document.getElementById('timerBadge').classList.remove('hidden');
+      updateSleepDisplay();
+
+      sleepDisplayInterval = setInterval(updateSleepDisplay, 1000);
+      sleepTimerId = setTimeout(() => {
+        stopPlayback();
+        playThreeBells();
+        cancelSleepTimer(false);
+        document.getElementById('countdownStatusText').textContent = '定時已圓滿結束';
+      }, minutes * 60 * 1000);
+
+      showToast(`已設定 ${minutes} 分鐘後定時關閉`);
+    }
+
+    function setCustomSleepTimer() {
+      const val = parseInt(document.getElementById('customTimerInput').value, 10);
+      if (!val || val < 1) {
+        showToast('請輸入有效的分鐘數');
+        return;
+      }
+      setSleepTimer(val);
+    }
+
+    function cancelSleepTimer(notify = true) {
+      if (sleepTimerId) clearTimeout(sleepTimerId);
+      if (sleepDisplayInterval) clearInterval(sleepDisplayInterval);
+      sleepTimerId = null;
+      sleepEndTime = null;
+      document.getElementById('timerBadge').classList.add('hidden');
+      document.getElementById('countdownStatusText').textContent = '未設定';
+      if (notify) showToast('已取消倒數定時');
+    }
+
+    function updateSleepDisplay() {
+      if (!sleepEndTime) return;
+      const remainSec = Math.max(0, Math.ceil((sleepEndTime - Date.now()) / 1000));
+      const str = formatTime(remainSec);
+      document.getElementById('timerBadge').textContent = `定時 ${str}`;
+      document.getElementById('countdownStatusText').textContent = `剩餘 ${str}`;
+    }
+
+    // ==================== 每日早晚課鬧鐘與功課統計 (localStorage) ====================
+    function populateAlarmTrackSelects() {
+      const options = tracks.map(t => `<option value="${t.id}">${t.num} ${t.title}</option>`).join('');
+      const mSel = document.getElementById('morningTrack');
+      const eSel = document.getElementById('eveningTrack');
+      mSel.innerHTML = options;
+      eSel.innerHTML = options;
+
+      const saved = JSON.parse(localStorage.getItem('buddha_alarms') || '{}');
+      mSel.value = saved.morningTrack || 1; // 預設 01 大悲咒
+      eSel.value = saved.eveningTrack || 5; // 預設 05 阿彌陀佛聖號
+    }
+
+    function saveAlarms() {
+      const data = {
+        morningEnabled: document.getElementById('morningEnabled').checked,
+        morningTime: document.getElementById('morningTime').value,
+        morningTrack: parseInt(document.getElementById('morningTrack').value, 10),
+        eveningEnabled: document.getElementById('eveningEnabled').checked,
+        eveningTime: document.getElementById('eveningTime').value,
+        eveningTrack: parseInt(document.getElementById('eveningTrack').value, 10),
+      };
+      localStorage.setItem('buddha_alarms', JSON.stringify(data));
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function loadStatsAndAlarms() {
+      const savedAlarms = JSON.parse(localStorage.getItem('buddha_alarms') || '{}');
+      document.getElementById('morningEnabled').checked = Boolean(savedAlarms.morningEnabled);
+      if (savedAlarms.morningTime) document.getElementById('morningTime').value = savedAlarms.morningTime;
+      document.getElementById('eveningEnabled').checked = Boolean(savedAlarms.eveningEnabled);
+      if (savedAlarms.eveningTime) document.getElementById('eveningTime').value = savedAlarms.eveningTime;
+
+      const stats = JSON.parse(localStorage.getItem('buddha_stats') || '{}');
+      const today = stats[getTodayKey()] || { minutes: 0, counts: 0 };
+      document.getElementById('statMinutes').textContent = today.minutes;
+      document.getElementById('statCounts').textContent = today.counts;
+    }
+
+    function addTodayStat(addMin, addCount) {
+      const key = getTodayKey();
+      const stats = JSON.parse(localStorage.getItem('buddha_stats') || '{}');
+      if (!stats[key]) stats[key] = { minutes: 0, counts: 0 };
+      stats[key].minutes += addMin;
+      stats[key].counts += addCount;
+      localStorage.setItem('buddha_stats', JSON.stringify(stats));
+      document.getElementById('statMinutes').textContent = stats[key].minutes;
+      document.getElementById('statCounts').textContent = stats[key].counts;
+    }
+
+    function startAlarmClockChecker() {
+      setInterval(() => {
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const key = `${getTodayKey()}-${hhmm}`;
+        if (key === lastAlarmKey) return;
+
+        const saved = JSON.parse(localStorage.getItem('buddha_alarms') || '{}');
+        if (saved.morningEnabled && saved.morningTime === hhmm) {
+          lastAlarmKey = key;
+          triggerAlarm(saved.morningTrack || 1, '早課時間到了');
+        } else if (saved.eveningEnabled && saved.eveningTime === hhmm) {
+          lastAlarmKey = key;
+          triggerAlarm(saved.eveningTrack || 5, '晚課時間到了');
+        }
+      }, 15000);
+    }
+
+    function triggerAlarm(trackId, label) {
+      const idx = tracks.findIndex(t => t.id === trackId);
+      playThreeBells();
+      showToast(`${label} · 開始播放`);
+      setTimeout(() => {
+        loadTrack(idx !== -1 ? idx : 0, true);
+        switchTab('player');
+      }, 2800);
+    }
+
+    // ==================== 分頁切換與工具函式 ====================
+    function switchTab(tab) {
+      ['player', 'playlist', 'schedule'].forEach(name => {
+        document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tab);
+        const navBtn = document.getElementById(`nav-${name}`);
+        if (name === tab) {
+          navBtn.classList.add('text-goldLight');
+          navBtn.classList.remove('text-paper/65');
+        } else {
+          navBtn.classList.remove('text-goldLight');
+          navBtn.classList.add('text-paper/65');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatTime(sec) {
+      const s = Math.floor(sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
