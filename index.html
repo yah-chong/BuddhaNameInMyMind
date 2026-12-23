@@ -379,7 +379,7 @@
   <script>
     // ==================== 完整 38 首曲目資料 ====================
     const tracks = [
-      { id: 1, num: "01", title: "大悲咒", cat: "經咒", bpm: 64, style: "muyu-bell", desc: "莊嚴持誦 · 每分鐘 64 拍" },
+      { id: 1, num: "01", title: "大悲咒", cat: "經咒", bpm: 64, style: "muyu-bell", desc: "莊嚴持誦 · 每分鐘 64 拍", file: "audio/01.mp3" },
       { id: 2, num: "02", title: "心經", cat: "經咒", bpm: 58, style: "muyu-bell", desc: "沉穩木魚 · 每分鐘 58 拍" },
       { id: 3, num: "03", title: "楞嚴咒 (標準快誦版6分鐘)", cat: "經咒", bpm: 96, style: "muyu", desc: "標準快誦節奏 · 每分鐘 96 拍" },
       { id: 4, num: "04", title: "六字大明咒", cat: "心咒", bpm: 56, style: "bowl", desc: "柔和缽音共鳴 · 每分鐘 56 拍" },
@@ -581,7 +581,8 @@
       document.getElementById('currentCategoryBadge').textContent = t.cat;
       document.getElementById('headerStatus').textContent = `${t.num} ${t.title}`;
 
-      const hasMp3 = Boolean(localMp3Urls[t.id]);
+      const mp3Source = localMp3Urls[t.id] || (t.file ? new URL(t.file, document.baseURI).href : "");
+      const hasMp3 = Boolean(mp3Source);
       const sourceBadge = document.getElementById('audioSourceBadge');
       const progressBox = document.getElementById('mp3ProgressContainer');
 
@@ -589,7 +590,7 @@
         sourceBadge.textContent = `已匯入 MP3`;
         sourceBadge.className = 'bg-sandalwood text-goldLight px-3 py-1 rounded-full whitespace-nowrap';
         progressBox.classList.remove('hidden');
-        localAudio.src = localMp3Urls[t.id];
+        localAudio.src = mp3Source;
         localAudio.volume = volume;
       } else {
         sourceBadge.textContent = '內建木魚/地鐘';
@@ -625,10 +626,12 @@
 
       if (beatTimer) clearInterval(beatTimer);
 
-      if (localMp3Urls[t.id]) {
+      const mp3Source = localMp3Urls[t.id] || (t.file ? new URL(t.file, document.baseURI).href : "");
+      if (mp3Source) {
+        localAudio.src = mp3Source;
         localAudio.volume = volume;
         localAudio.play().catch(() => {
-          showToast('無法播放此音檔，請重新匯入');
+          showToast('音檔無法播放，請確認對應的 audio 檔案已上傳');
         });
       } else {
         // 啟動 Web Audio 節奏打拍
@@ -836,7 +839,8 @@
       container.innerHTML = filtered.map(t => {
         const idx = tracks.findIndex(item => item.id === t.id);
         const isActive = idx === currentIndex;
-        const hasMp3 = Boolean(localMp3Urls[t.id]);
+        const mp3Source = localMp3Urls[t.id] || (t.file ? new URL(t.file, document.baseURI).href : "");
+      const hasMp3 = Boolean(mp3Source);
 
         return `
           <div onclick="selectTrackFromList(${idx})" class="flex items-center justify-between gap-2 p-3.5 rounded-2xl border transition-all cursor-pointer active:scale-[0.99] ${isActive ? 'bg-sandalwood text-paper border-gold shadow-md' : 'bg-white/80 text-sandalwood border-gold/30'}">
@@ -1027,3 +1031,5 @@
   </script>
 </body>
 </html>
+
+
