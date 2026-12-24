@@ -7,6 +7,7 @@
     { "id": "04", "title": "六字大明咒", "file":"04.mp3", "ready": true },
     { "id": "05", "title": "阿彌陀佛", "file":"05.mp3", "ready": true },
     { "id": "06", "title": "六字明心", "file": "06.mp3", "ready": true },
+    { "id": "17", "title": "藥師佛心咒", "file": "17.mp3", "ready": true }, 
     { "id": "26", "title": "藥師佛心咒", "file": "26.mp3", "ready": true }, 
     { "id": "07", "title": "第07首（待補名稱）", "file": "07.mp3", "ready": false }
   ]
