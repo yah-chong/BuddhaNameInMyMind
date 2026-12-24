@@ -5,6 +5,8 @@
     { "id": "02", "title": "心經", "file": "02.mp3", "ready": true  },
     { "id": "03", "title": "楞嚴咒心", "file": "03.mp3", "ready": true },
     { "id": "04", "title": "六字大明咒", "04.mp3", "ready": true },
-    { "id": "05", "title": "第05首（待補名稱）", "file": "05.mp3", "ready": false }
+    { "id": "05", "title": "阿彌陀佛", "05.mp3", "ready": true },
+    { "id": "06", "title": "第06首（待補名稱）", "file": "05.mp3", "ready": false },
+    { "id": "07", "title": "第07首（待補名稱）", "file": "05.mp3", "ready": false }
   ]
 }
