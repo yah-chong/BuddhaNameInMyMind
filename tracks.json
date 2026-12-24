@@ -3,6 +3,8 @@
   "tracks": [
     { "id": "01", "title": "大悲咒", "file": "01.mp3", "ready": true },
     { "id": "02", "title": "心經", "file": "02.mp3", "ready": true  },
-    { "id": "03", "title": "第03首（待補名稱）", "file": "03.mp3", "ready": false }
+    { "id": "03", "title": "第03首（待補名稱）", "file": "03.mp3", "ready": false },
+    { "id": "04", "title": "第04首（待補名稱）", "file": "04.mp3", "ready": false },
+    { "id": "05", "title": "第05首（待補名稱）", "file": "05.mp3", "ready": false }
   ]
 }
